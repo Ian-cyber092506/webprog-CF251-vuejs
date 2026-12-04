@@ -5,6 +5,29 @@
   <link rel="stylesheet" href="css/style.css?version=0.1">
   <link rel="stylesheet" href="css/css-grid.css?version=0.1">
   <link rel="stylesheet" href="css/flexbox.css?version=0.1">
+  <style>
+    #foodApp .food-box {
+      border: solid black 1px;
+      width: 80%;
+      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+    #foodApp figure {
+      width: 80px;
+      padding: 10px;
+      margin: 10px;
+      background-color: lightskyblue;
+      border-radius: 5px;
+    }
+    #foodApp figcaption {
+      text-align: center;
+    }
+    #foodApp img {
+      width: 100%;
+    }
+  </style>
 </head>
 <body>
 
@@ -81,12 +104,45 @@
             <p>To become a skilled Software Engineer, build impactful applications that solve real-world problems, and continuously grow both personally and professionally.</p>
         </section>
 
+        <section class="card foods" id="foods">
+            <h2>Example 'v-for' to create images and text</h2>
+            <p>The 'v-for' directive is used to create images and text based on the 'manyFoods' array in the Vue instance.</p>
+
+            <div id="foodApp">
+                <div class="food-box">
+                    <figure v-for="x in manyFoods">
+                        <img v-bind:src="x.url">
+                        <figcaption>{{ x.name }}</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
         <footer class="footer">
             <p>&copy; 2026 Julian &bull; Built with CSS Grid &amp; Flexbox</p>
             <a href="#top">Back to top &uarr;</a>
         </footer>
 
     </div>
+
+<script>
+  const foodApp = Vue.createApp({
+    data() {
+      return {
+        manyFoods: [
+          {name: 'Burrito', url: 'img_burrito.svg'},
+          {name: 'Salad', url: 'img_salad.svg'},
+          {name: 'Cake', url: 'img_cake.svg'},
+          {name: 'Soup', url: 'img_soup.svg'},
+          {name: 'Fish', url: 'img_fish.svg'},
+          {name: 'Pizza', url: 'img_pizza.svg'},
+          {name: 'Rice', url: 'img_rice.svg'}
+        ]
+      }
+    }
+  })
+  foodApp.mount('#foodApp')
+</script>
 
 </body>
 </html>
