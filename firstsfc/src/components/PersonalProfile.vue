@@ -1,7 +1,7 @@
 <template>
 <div class="container">
     <header> <h1>Personal Profile Web Page</h1>  </header>
-    <h2>Gabrielle Angela Veridiano</h2>
+    <h2>Julian Manguiat</h2>
     <h3>BS Computer Science</h3>
     <main>
       <section class="main-content">
